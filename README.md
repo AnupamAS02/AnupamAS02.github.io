@@ -127,4 +127,20 @@ owner-controlled publishing process includes it automatically. No new dependenci
 environment keys, backend or hosting settings are needed. Its pure rule tests cover all
 1,024 answer combinations and run as part of `npm run check:production` after the build.
 
+## Search and shared links
+
+The homepage, project record and readiness helper each include static page-specific
+metadata and a canonical public URL. Social previews reuse the existing portfolio
+image and logo; crawlers do not need JavaScript to read the tags. Existing project
+and contact links expose the standalone pages in both the app and its fallback.
+
+Vite copies `public/sitemap.xml` and `public/robots.txt` to the root of `dist`.
+The sitemap lists only these three canonical pages, with no inferred modification
+dates or ranking promises. `npm run check:production` checks source and built
+metadata, preview assets, sitemap destinations, crawler access and entry links.
+After owner publishing, confirm `/sitemap.xml`, `/robots.txt`, `/readiness.html` and
+`/projects/cybersecurity-portfolio.html` at the public domain. Search indexing and
+refreshing cached social previews remain up to the external platforms. No new
+hosting settings or search-service account is required.
+
 See `TESTING.md` for verification and known external-link limitations.

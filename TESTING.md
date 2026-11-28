@@ -423,3 +423,58 @@ in the existing owner-review PR; nothing is merged or published by the team. Aft
 owner merge, use the existing documented Pages publishing process. The new Vite HTML
 entry is included in `dist`; no new keys, migrations or host settings are required.
 The public page remains unverified until owner publishing.
+
+## Task #17 — standalone-page discovery and sharing (29 November 2026)
+
+Prepared on `brainer/work` for existing owner-review PR #6. All pending résumé,
+project, enquiry, readiness and owner-publishing work is retained.
+
+### Gap audit and changes
+
+- Both standalone pages already had accurate, distinct titles, descriptions,
+  canonical URLs and contextual links in the React portfolio and static fallback.
+  Kept these rather than adding duplicate navigation or changing their identity.
+- Completed the project record's Twitter preview tags, Open Graph image dimensions
+  and type, and favicon. Added the readiness page's Open Graph and Twitter metadata.
+  Titles/descriptions reflect each page's existing purpose, not service promises.
+- Both previews use the existing approved 1200×630 `social-preview.png` and original
+  `logo.svg` unchanged. No new imagery, handles, credentials or outcomes were added.
+- No sitemap or crawler file existed. Added `public/sitemap.xml` listing exactly the
+  three canonical public HTML URLs, and `public/robots.txt` allowing crawling and
+  pointing to it. Vite copies both to the production root without build changes.
+  No invented modification dates, priority values or indexing guarantees.
+
+### Checks
+
+- `npm ci`: passed, zero reported vulnerabilities. npm reported install-script review
+  warnings; lint, TypeScript and Vite build completed successfully. Existing Node
+  module-register deprecation warning remains non-failing. Node v26.13.1.
+- `npm run check:publishing`: 13/13 passed. `npm run lint`, `npm run build`,
+  `npm run check:production`, and `git diff --check`: passed. The existing 23 readiness
+  tests (including all 1,024 answer combinations) and project/fallback checks pass.
+- Expanded metadata checks cover source and built HTML for all three pages: one
+  accurate title/description/canonical, page-specific share URL, matching Open Graph
+  and Twitter fields, image MIME/dimensions/alt, unchanged approved assets, favicon,
+  crawler access, exact sitemap destinations with existing built files, and preserved
+  React/fallback entry links. Metadata is static; crawlers need not execute React.
+- Temporary built-output mutations were rejected for a missing readiness Twitter
+  title, duplicate project canonical, homepage URL substituted as the readiness
+  share URL, and missing readiness sitemap entry. Restored every file in `finally`
+  blocks and reran the full production checks successfully.
+- Production preview on localhost:4173 returned HTTP 200 and appropriate MIME types
+  for `/`, `/projects/cybersecurity-portfolio.html`, `/readiness.html`, `/sitemap.xml`,
+  `/robots.txt`, `/social-preview.png` and `/logo.svg`.
+- Browser: direct project access shows the record; its return link opens the full
+  portfolio. The existing preparation link opens the working readiness helper.
+  Inspected live head tags to confirm standalone identity, canonical and social URL
+  survive startup. Both pages have no horizontal overflow at 375, 768 and 1280px.
+  No body layout, helper behaviour or enquiry route was changed.
+
+### Owner handoff
+
+No merge, deployment, settings change, dependency, key or migration. After owner
+review/merge of PR #6, publish checked `dist` using the existing README process.
+Then check the two standalone pages and `/sitemap.xml` and `/robots.txt` on the
+public domain. These discovery files target the documented production build, not
+repository-root hosting. Actual search indexing and cached social-card refreshes
+cannot be verified before owner publishing and remain controlled by each platform.
