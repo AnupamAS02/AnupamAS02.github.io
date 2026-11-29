@@ -73,7 +73,18 @@ for (const page of pages) {
     assert.equal(meta("property", "og:image:type"), "image/png");
     assert.equal(meta("property", "og:image:width"), "1200");
     assert.equal(meta("property", "og:image:height"), "630");
-    assert.match(head, /<link rel="icon" type="image\/svg\+xml" href="\/logo.svg"/);
+    const icons = [...head.matchAll(/<link\b[^>]*>/g)].map((match) => match[0])
+      .filter((tag) => attribute(tag, "rel") === "icon");
+    assert.equal(icons.length, 1, `${file}: exactly one original favicon`);
+    const iconHref = attribute(icons[0], "href");
+    if (file.startsWith("dist/")) {
+      const iconUrl = new URL(iconHref, origin);
+      assert.equal(iconUrl.origin, origin, `${file}: favicon must stay on the portfolio site`);
+      assert.ok(existsSync(`dist/${iconUrl.pathname.slice(1)}`), `${file}: built favicon route must exist`);
+    } else {
+      assert.equal(iconHref, "/public/logo.svg", `${file}: source-root favicon must resolve in static mode`);
+      assert.ok(existsSync("public/logo.svg"), `${file}: original favicon source must exist`);
+    }
     assert.ok(!head.includes('name="twitter:site"') && !head.includes('name="twitter:creator"'), "No unverified social handles");
     assert.ok(!/<meta\b[^>]*content="[^"]*noindex/i.test(head), `${file}: public pages must remain indexable`);
   }

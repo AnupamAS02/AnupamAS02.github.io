@@ -53,7 +53,7 @@ test("helper has no persistence, transmission, tracking or URL-answer APIs", () 
 test("source and built page keep no-JS preparation, privacy and existing contact", () => {
   for (const path of ["readiness.html", "dist/readiness.html"]) {
     const html = readFileSync(path, "utf8");
-    for (const text of ["readiness-fallback", "Ownership and authorisation", "Intended scope", "Environment", "Access", "Timing and coordination", "mailto:theanupamsingh01@gmail.com", 'href="/#contact"', "not a security score, legal advice or permission to test", "page’s memory"]) {
+    for (const text of ["readiness-fallback", "Ownership and authorisation", "Intended scope", "Environment", "Access", "Timing and coordination", "mailto:theanupamsingh01@gmail.com", 'href="/#fallback-contact"', "not a security score, legal advice or permission to test", "page’s memory"]) {
       assert(html.includes(text), `${path}: missing ${text}`);
     }
     assert(!/<(?:iframe|input|form)\b/.test(html), "no fallback answer collection");
