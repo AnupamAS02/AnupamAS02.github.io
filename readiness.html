@@ -56,6 +56,12 @@
       button, textarea { font: inherit; }
       button { border: 1px solid #0f172a; background: #22c55e; color: #0f172a; border-radius: .375rem; min-height: 48px; padding: .65rem 1rem; cursor: pointer; font-weight: 650; }
       button.secondary { background: #ffffff; }
+      button:disabled { cursor: not-allowed; opacity: .6; }
+      .email-handoff { border-top: 1px solid #334155; margin-top: 1.5rem; padding-top: 1.5rem; }
+      summary { cursor: pointer; font-weight: 650; padding-block: .75rem; }
+      .email-address { overflow-wrap: anywhere; }
+      .email-action { display: inline-flex; align-items: center; min-height: 48px; padding: .65rem 1rem; border: 1px solid #0f172a; border-radius: .375rem; background: #22c55e; font-weight: 650; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #f8fafc; border: 1px solid #334155; padding: 1rem; border-radius: .375rem; }
       .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
       :is(a, button, input, textarea, summary):focus-visible { outline: 3px solid #0f172a; outline-offset: 4px; }
       .skip { position: absolute; left: 1rem; top: -10rem; background: #ffffff; padding: .75rem; }
@@ -100,13 +106,43 @@
               <li><strong>Access.</strong> Identify relevant user roles and dedicated test-account arrangements. Agree a secure way to provision access after scope is agreed; do not email credentials.</li>
               <li><strong>Timing and coordination.</strong> Identify a preferred window, release constraints and coordination or emergency-stop contacts. Discuss availability before agreeing a schedule.</li>
             </ol>
+            <details class="email-handoff">
+              <summary>Prepare a first enquiry (optional)</summary>
+              <p>This outline does not contain checklist answers. Open it in your email app to edit it, or select and copy the text below. Leave anything you have not clarified as “To discuss”.</p>
+              <p>Use general product context only. Do not include target URLs, credentials, customer data, findings or authorisation documents. Agree a secure channel first for sensitive details.</p>
+              <p>Nothing is sent by this page. An enquiry is not a security assessment, permission to test or confirmation of availability.</p>
+              <a class="email-action" href="mailto:theanupamsingh01@gmail.com?subject=Web%20%2F%20API%20security%20scoping%20enquiry&amp;body=Hi%20Anupam%2C%0A%0AI'd%20like%20to%20discuss%20whether%20an%20authorised%20security%20assessment%20is%20a%20fit%20for%20our%20product%20team.%0A%0AOur%20preparation%20so%20far%20(self-reported%2C%20not%20verified)%3A%0AOwnership%20and%20authorisation%3A%20Not%20answered%20%E2%80%94%20to%20discuss%0AIntended%20scope%3A%20Not%20answered%20%E2%80%94%20to%20discuss%0AEnvironment%3A%20Not%20answered%20%E2%80%94%20to%20discuss%0AAccess%3A%20Not%20answered%20%E2%80%94%20to%20discuss%0ATiming%20and%20coordination%3A%20Not%20answered%20%E2%80%94%20to%20discuss%0A%0AProduct%20type%3A%20To%20discuss%0AAssessment%20goal%3A%20To%20discuss%0APreferred%20timeframe%3A%20To%20discuss%0AConnection%20to%20the%20system%20owner%3A%20To%20discuss%0A%0AThis%20preparation%20is%20not%20a%20security%20assessment%20or%20permission%20to%20test.%20Testing%20requires%20written%20authorisation%20from%20the%20system%20owner%20and%20an%20agreed%20scope.%20Unanswered%20or%20unclear%20areas%20still%20need%20discussion.%0A%0ACould%20we%20discuss%20fit%2C%20scope%2C%20and%20availability%3F">Open enquiry outline in email app</a>
+              <pre tabindex="0" aria-label="Selectable enquiry outline">To: theanupamsingh01@gmail.com
+Subject: Web / API security scoping enquiry
+
+Hi Anupam,
+
+I'd like to discuss whether an authorised security assessment is a fit for our product team.
+
+Our preparation so far (self-reported, not verified):
+Ownership and authorisation: Not answered — to discuss
+Intended scope: Not answered — to discuss
+Environment: Not answered — to discuss
+Access: Not answered — to discuss
+Timing and coordination: Not answered — to discuss
+
+Product type: To discuss
+Assessment goal: To discuss
+Preferred timeframe: To discuss
+Connection to the system owner: To discuss
+
+This preparation is not a security assessment or permission to test. Testing requires written authorisation from the system owner and an agreed scope. Unanswered or unclear areas still need discussion.
+
+Could we discuss fit, scope, and availability?</pre>
+              <p>If the link does not open a complete draft, copy the outline into your email app. You can also email <a href="mailto:theanupamsingh01@gmail.com">theanupamsingh01@gmail.com</a> directly.</p>
+            </details>
           </section>
         </div>
         <aside class="panel" aria-labelledby="privacy-title">
           <h2 id="privacy-title">Private by design</h2>
-          <p>The helper uses fixed choices only. Do not enter actual targets, credentials, findings, customer data or authorisation documents.</p>
-          <p>Your choices stay in this page’s memory. They are not saved, put in a link or sent to this site. Reloading, leaving the page or choosing “Clear answers” clears them.</p>
-          <p>Copying transfers only your preparation plan to your clipboard at your request. It does not send an enquiry.</p>
+          <p>The checklist uses fixed choices. Its optional email draft is editable: keep it non-sensitive. Do not enter actual targets, credentials, findings, customer data or authorisation documents.</p>
+          <p>Your choices stay in this page’s memory. They and any draft edits are not saved or sent to this site. Reloading, leaving the page or choosing “Clear answers” clears them and any draft edits.</p>
+          <p>Copying transfers your plan or email draft to your clipboard only at your request. Opening a prepared email link transfers the reviewed draft to your email app. Neither action sends an enquiry; you send it yourself.</p>
           <h2>When you get in touch</h2>
           <p>Share only general product context, your goal, connection to the owner and a preferred timeframe. Agree a secure channel before sharing anything sensitive.</p>
           <a href="mailto:theanupamsingh01@gmail.com">Email Anupam</a>

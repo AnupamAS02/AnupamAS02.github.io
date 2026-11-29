@@ -478,3 +478,71 @@ Then check the two standalone pages and `/sitemap.xml` and `/robots.txt` on the
 public domain. These discovery files target the documented production build, not
 repository-root hosting. Actual search indexing and cached social-card refreshes
 cannot be verified before owner publishing and remain controlled by each platform.
+
+## Task #18 — readiness-to-enquiry handoff (29 November 2026)
+
+Prepared on `brainer/work`, retaining the pending PR #6 work. No merge or publishing.
+
+### Changes and boundaries
+
+- Optional native disclosure below reviewed preparation results opens an editable
+  email message. Generated content uses only the five fixed-choice statuses; unknown
+  and unanswered areas remain explicit. “Understood” is self-reported and still needs
+  confirmation, never proof of permission, readiness, availability or a security result.
+- Reuses `theanupamsingh01@gmail.com` and `Web / API security scoping enquiry`.
+  Editable general-context prompts use “To discuss”, never invented answers. Guidance
+  excludes actual targets, credentials, findings, customer data and permission documents.
+- Copy includes recipient/subject and the current edited body; mailto encodes that same
+  body. No automatic send, server, dependency, persistence or analytics. Only explicit
+  clipboard/mailto actions transfer content off the page. Plain address stays available.
+- Changing answers unmounts the draft, avoiding stale statuses. Clear, reload and existing
+  page lifecycle handlers remove answers and edits. Guidance warns to copy before changing
+  answers. Copy status is cleared on edits and guarded against stale async completion.
+- Independent script-free checklist gains a selectable unanswered enquiry outline and
+  mailto link, editable in the visitor's email app. It does not claim to include answers.
+
+### Automated checks
+
+- `npm ci`: passed, zero vulnerabilities reported. Existing install-script review and
+  module-register deprecation warnings remain non-failing.
+- `npm run lint`, `npm run build`, `npm run check:production` and
+  `npm run check:publishing`: passed. Readiness tests expanded from 23 to 27; publishing
+  safeguards remain 13/13. Existing project, fallback and discovery checks still pass.
+- Exhaustively checked all 1,024 status combinations for exact enquiry labels,
+  unanswered handling, permission/assessment boundaries, concise default length and
+  round-trip mailto body/subject. Existing preparation rule coverage remains intact.
+- Unknown properties are ignored, special characters/Unicode/newlines encode inside
+  the body without introducing mail headers, and copy headers reuse the confirmed route.
+  Source and built no-script text/link exactly match the unanswered enquiry template.
+- Static checks include the new email component in the no-persistence/network API audit.
+
+### Production-preview browser checks
+
+- Chromium, built output at localhost:4173. Enter submits unanswered choices and focuses
+  the result heading. Native disclosure opens with Space/Enter. Tab moves to address,
+  message and draft actions. Radio Space/arrow controls work with mixed choices.
+- Empty answers show five “Not answered — to discuss” lines. Mixed answers correctly
+  show understood/clarify/unsure/unanswered statuses without carrying a previous edit.
+- Message edits containing `&`, Unicode and `?` appear correctly encoded in the mailto.
+  Simulated clipboard success receives the same edited message plus To/Subject headers.
+  Simulated denial focuses and selects the full 801-character edited message with manual
+  copy guidance; recipient and subject remain visible. Empty message removes the prepared
+  mailto, disables copy and preserves plain address. No email was sent or external mail
+  client delivery tested; mailto handling remains device-dependent.
+- Changing answers removes previous results/editor; Clear answers removes selections and
+  draft; reload starts empty. The existing lifecycle reset implementation is preserved.
+- During review/edit/copy, resources remained three same-origin assets, local/session
+  storage stayed empty, cookies empty and page URL unchanged. No server collection added.
+- At 320, 390, 768 and 1280px, open editor has no horizontal overflow. Draft actions are
+  at least 49px high. Phone visual check at 390px shows readable wrapping and editor.
+- The exact built output served on localhost:4174 with CSP `script-src 'none'` shows
+  the independent five-area checklist. Its disclosure opens by keyboard, with selectable
+  outline, prepared mailto and plain-address alternative. No form/input/textarea collection
+  controls; no horizontal overflow at the same four widths. This checks unavailable
+  script execution, not comprehensive cross-browser or screen-reader certification.
+
+### Owner handoff
+
+Review the readiness page in the existing PR. After founder merge, publish checked
+`dist` using the README's existing owner-controlled process. No new keys, migrations
+or host settings. This change is not live until founder publishing and a public check.

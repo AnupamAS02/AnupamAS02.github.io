@@ -54,6 +54,41 @@ export function prepareSteps(answers: Answers) {
   });
 }
 
+export const enquiryRecipient = "theanupamsingh01@gmail.com";
+export const enquirySubject = "Web / API security scoping enquiry";
+
+export function enquiryBody(answers: Answers) {
+  return [
+    "Hi Anupam,",
+    "",
+    "I'd like to discuss whether an authorised security assessment is a fit for our product team.",
+    "",
+    "Our preparation so far (self-reported, not verified):",
+    ...readinessTopics.map((topic) => {
+      const answer = answers[topic.id];
+      const status = answer === "understood" ? "Understood — still to confirm before testing" : answer === "clarify" ? "Needs clarification" : answer === "unsure" ? "Not sure" : "Not answered — to discuss";
+      return `${topic.title}: ${status}`;
+    }),
+    "",
+    "Product type: To discuss",
+    "Assessment goal: To discuss",
+    "Preferred timeframe: To discuss",
+    "Connection to the system owner: To discuss",
+    "",
+    "This preparation is not a security assessment or permission to test. Testing requires written authorisation from the system owner and an agreed scope. Unanswered or unclear areas still need discussion.",
+    "",
+    "Could we discuss fit, scope, and availability?",
+  ].join("\n");
+}
+
+export function enquiryText(body: string) {
+  return `To: ${enquiryRecipient}\nSubject: ${enquirySubject}\n\n${body}`;
+}
+
+export function enquiryLink(body: string) {
+  return `mailto:${enquiryRecipient}?subject=${encodeURIComponent(enquirySubject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function preparationText(answers: Answers) {
   return [
     "Web / API assessment — preparation steps",

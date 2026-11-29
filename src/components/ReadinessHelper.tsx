@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ReadinessEmail from "./ReadinessEmail";
 import { preparationText, prepareSteps, readinessTopics } from "../utils/readiness";
 import type { Answer, Answers } from "../utils/readiness";
 
@@ -55,6 +56,7 @@ export default function ReadinessHelper() {
         <p id="choices-help">Choose one answer for each area, or leave it unanswered. You do not need to have everything settled to start a conversation.</p>
         <form autoComplete="off" aria-describedby="choices-help" onSubmit={(event) => {
           event.preventDefault();
+          copyVersion.current += 1;
           setCopyStatus("");
           setReviewed({ ...answers });
         }} onReset={clear}>
@@ -103,9 +105,10 @@ export default function ReadinessHelper() {
           </ol>
           <label htmlFor="preparation-plan"><strong>Plain-text preparation plan</strong></label>
           <textarea id="preparation-plan" ref={draftRef} readOnly rows={8} value={preparationText(reviewed)} aria-describedby="copy-help" />
-          <p id="copy-help">Review and copy these non-sensitive steps for your team. Your choices are not added to an email or shared with Anupam.</p>
+          <p id="copy-help">Review and copy these non-sensitive steps for your team. To start a conversation, you can separately review an optional email draft below.</p>
           <button type="button" onClick={copyPlan}>Copy preparation steps</button>
           <p className="copy-status" role="status">{copyStatus}</p>
+          <ReadinessEmail answers={reviewed} />
         </section>
       )}
     </>

@@ -116,10 +116,28 @@ checks both versions and the evidence-entry links. No publishing steps change.
 linked from the full portfolio’s contact section and static fallback. Five fixed-choice
 questions produce tailored, copyable next steps; no targets, credentials or findings
 are requested. Choices remain in React memory only, with no storage, tracking,
-network submission or answer-bearing URLs. Clear answers, reload and page navigation
+network submission or answers in the page URL. Clear answers, reload and page navigation
 (including back/forward restoration) reset them. Clipboard transfer is explicit and
-has a selectable plain-text fallback. This does not change the existing enquiry helper
-or contact route, and it does not authorise testing or confirm service availability.
+has a selectable plain-text fallback.
+
+After reviewing preparation steps, visitors can optionally open an editable email draft
+with the five self-reported statuses, including explicit unanswered areas. Only fixed-choice
+statuses inform the generated draft; it does not infer ownership, approval or readiness.
+General product context can be added in the message (up to 3,000 characters), with guidance
+not to enter targets, credentials or sensitive details. Edits remain in memory. Changing
+or clearing answers removes the draft and edits; copy first to keep them. Opening the
+reviewed `mailto:` transfers the message to the visitor's email app, not to this site.
+Copy includes the same message plus the confirmed recipient and existing scoping subject.
+If clipboard access fails, the message is selected for manual copying; the address and
+subject remain visible. Sending is the visitor's own action. Empty messages keep the
+plain-address alternative without offering an empty prepared draft.
+
+The independent no-script checklist also includes an unanswered enquiry outline: a
+selectable plain-text copy and a prepared email link to edit in an email app. It never
+pretends to carry answers from an interactive session. Source/built checks keep this
+outline and its link consistent with the interactive template. The existing portfolio
+enquiry helper and contact route are unchanged. Neither preparation nor an enquiry
+authorises testing, assesses security or confirms service availability.
 
 The same page includes an independent, selectable five-area checklist when JavaScript
 is disabled or fails to load. Vite builds it as an additional HTML entry, so the existing
