@@ -89,16 +89,27 @@ projects, résumé and contact must render. The served HTML should reference
 should both open. Caches may briefly retain the previous version. No migration
 or environment keys are needed.
 
-## Startup resilience
+## Independently readable portfolio
 
-`index.html` contains a readable static identity, résumé/profile/source links,
-and the existing email contact with authorisation guidance. Its scoping email
-link opens a prepared outline to edit in the visitor's email app, alongside a
-selectable copy of the outline and the unchanged plain email alternative. The
-static page collects no answers and needs no helper JavaScript. It remains usable
-without JavaScript or when an application asset fails to load. React hides it only
-after a successful commit; a rendering error boundary restores it on component
-failure. This is not a substitute for publishing a production build.
+`index.html` is a complete core portfolio before any script runs: a responsive
+header and section navigation, identity and background links, two project records,
+source-linked contributions and limitations, responsible enquiry guidance, and
+the existing contact routes. Its layout and styling are inline; no application
+bundle, font download or build is needed to read it from a plain repository-root
+HTTP server. A skip link, semantic landmarks and keyboard-operable email outline
+are included. The standalone project record and readiness checklist remain linked.
+
+The existing scoping email opens an outline to edit in the visitor's email app,
+with a selectable copy and unchanged plain email alternative. No new enquiry tool
+or input collection is introduced. Source and built output retain the same content.
+
+The React root starts hidden. After a successful commit, the startup boundary
+swaps the independent page for the full application before paint; it restores the
+independent page if a component fails. If someone is already focused in the core
+page during a slow startup, the swap waits until focus leaves it. Static section
+hashes map to their application equivalents on a successful swap. Only one view
+is visible or available to keyboard navigation at a time. The full application
+and its interactive helpers still require the owner to publish the production build.
 
 ## Project record
 

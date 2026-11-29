@@ -12,9 +12,19 @@ for (const url of entries) {
   assert(existsSync(resolve("dist", url.slice(1))), `Missing compiled entry: ${url}`);
 }
 function checkFallback(document, label) {
-  const fallback = document.match(/<section id="portfolio-fallback"[\s\S]*?<\/section>/)?.[0];
-  assert(fallback, `${label}: independent static fallback is required`);
-  assert(!/^<section[^>]*\bhidden\b/.test(fallback), `${label}: fallback must be visible before app startup`);
+  const fallback = document.match(/<div id="portfolio-fallback"[\s\S]*?(?=<div id="root")/)?.[0];
+  assert(fallback, `${label}: independent core portfolio is required`);
+  assert(!/^<div[^>]*\bhidden\b/.test(fallback), `${label}: portfolio must be visible before app startup`);
+  assert(document.includes('<div id="root" hidden>'), `${label}: app must stay hidden until a successful commit`);
+  for (const markup of ['<header', '<nav aria-label="Portfolio navigation">', '<main id="fallback-main" tabindex="-1"', '<footer', 'href="#fallback-main"', 'href="#fallback-projects"', 'href="#fallback-contact"']) {
+    assert(fallback.includes(markup), `${label}: missing navigation/landmark: ${markup}`);
+  }
+  assert.equal([...fallback.matchAll(/<h1\b/g)].length, 1, `${label}: one main heading`);
+  const ids = [...fallback.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(ids.length, new Set(ids).size, `${label}: unique static IDs`);
+  for (const match of fallback.matchAll(/href="#([^"]+)"/g)) {
+    assert(ids.includes(match[1]), `${label}: missing static anchor: ${match[1]}`);
+  }
   for (const value of [
     "Anupam Singh",
     "mailto:theanupamsingh01@gmail.com",
@@ -31,6 +41,11 @@ function checkFallback(document, label) {
     "Otsu’s method and a Multi-Layer Perceptron",
     "Java (J2SE) graphical interface",
     "no public code repository or demo is listed",
+    "My documented contribution",
+    "not a claim of sole authorship",
+    "not penetration-testing findings or client security results",
+    "https://github.com/AnupamAS02/AnupamAS02.github.io/commit/4482e3c82a09320761044f2f2900af78a4d8740b",
+    "https://github.com/AnupamAS02/AnupamAS02.github.io/commit/b54e724e1f24393ee060e590c0f37cb26eee557c",
     'id="fallback-contact"',
     "Before you get in touch",
     "product type, what you want to understand, your preferred timeframe, and your connection to the system owner",
