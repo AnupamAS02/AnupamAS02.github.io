@@ -25,6 +25,13 @@ const pages = [
     description: "Privately prepare for a web or API assessment conversation. Clarify ownership, scope, environment, access and timing without entering sensitive details.",
     preview: "Privately prepare for a web or API assessment conversation. Clarify ownership, scope, environment, access and timing without entering sensitive details.",
   },
+  {
+    path: "/finding-template.html",
+    file: "finding-template.html",
+    title: "Security finding template | Anupam Singh",
+    description: "Use a concise security finding structure for scope, evidence, impact and remediation. Keep sensitive details out of this page.",
+    preview: "Use a concise security finding structure for scope, evidence, impact and remediation. Keep sensitive details out of this page.",
+  },
 ];
 assert.equal(new Set(pages.map((page) => page.title)).size, pages.length);
 assert.equal(new Set(pages.map((page) => page.description)).size, pages.length);
@@ -88,7 +95,7 @@ const sitemap = readFileSync("dist/sitemap.xml", "utf8");
 assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">[\s\S]*<\/urlset>\s*$/);
 const locations = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g)].map((match) => match[1]);
 assert.equal((sitemap.match(/<url>/g) || []).length, pages.length);
-assert.deepEqual(locations.sort(), pages.map((page) => `${origin}${page.path}`).sort(), "Only the three canonical public pages belong in the sitemap");
+assert.deepEqual(locations.sort(), pages.map((page) => `${origin}${page.path}`).sort(), "Only the canonical public pages belong in the sitemap");
 for (const location of locations) {
   const url = new URL(location);
   assert.equal(url.origin, origin);
@@ -101,9 +108,10 @@ assert.equal(readFileSync("dist/robots.txt", "utf8"), `User-agent: *\nAllow: /\n
 for (const [path, component] of [
   ["/projects/cybersecurity-portfolio.html", "src/components/Projects.tsx"],
   ["/readiness.html", "src/components/Contact.tsx"],
+  ["/finding-template.html", "src/components/Contact.tsx"],
 ]) {
   for (const file of ["index.html", "dist/index.html", component]) {
     assert.ok(readFileSync(file, "utf8").includes(`href="${path}"`), `${file}: missing discovery link ${path}`);
   }
 }
-console.log("Three-page source/built identity, canonical/social previews, approved assets, sitemap, crawler access and entry links: pass");
+console.log("Four-page source/built identity, canonical/social previews, approved assets, sitemap, crawler access and entry links: pass");

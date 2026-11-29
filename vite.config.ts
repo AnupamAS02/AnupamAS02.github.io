@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         readiness: path.resolve(__dirname, "readiness.html"),
+        findingTemplate: path.resolve(__dirname, "finding-template.html"),
         portfolioProject: path.resolve(__dirname, "projects/cybersecurity-portfolio.html"),
       },
     },
