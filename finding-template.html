@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/public/logo.svg" />
+    <link rel="canonical" href="https://anupamas02.github.io/finding-template.html" />
+    <meta name="description" content="Use a concise security finding structure for scope, evidence, impact and remediation. Keep sensitive details out of this page." />
+    <title>Security finding template | Anupam Singh</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anupam Singh" />
+    <meta property="og:title" content="Security finding template | Anupam Singh" />
+    <meta property="og:description" content="Use a concise security finding structure for scope, evidence, impact and remediation. Keep sensitive details out of this page." />
+    <meta property="og:url" content="https://anupamas02.github.io/finding-template.html" />
+    <meta property="og:image" content="https://anupamas02.github.io/social-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anupam Singh — cybersecurity portfolio. Web application and API security. With the original portfolio logo." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Security finding template | Anupam Singh" />
+    <meta name="twitter:description" content="Use a concise security finding structure for scope, evidence, impact and remediation. Keep sensitive details out of this page." />
+    <meta name="twitter:image" content="https://anupamas02.github.io/social-preview.png" />
+    <meta name="twitter:image:alt" content="Anupam Singh — cybersecurity portfolio. Web application and API security. With the original portfolio logo." />
+    <style>
+      * { box-sizing: border-box; }
+      :root { color-scheme: light; font: 100%/1.65 system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+      body { margin: 0; }
+      a { color: #0f172a; text-underline-offset: .2em; }
+      a:hover { text-decoration-thickness: 2px; }
+      header, main, footer { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+      header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid #334155; }
+      header a { padding-block: .5rem; }
+      .identity { font-weight: 750; text-decoration: none; }
+      main { padding-block: 3.5rem; }
+      h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.04em; max-width: 19ch; margin: .75rem 0 1.25rem; }
+      h2 { line-height: 1.25; font-size: 1.5rem; }
+      p { max-width: 70ch; }
+      .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 750; color: #334155; }
+      .intro { max-width: 48rem; font-size: 1.125rem; }
+      .notice { border-left: 4px solid #22c55e; padding: .5rem 1.25rem; margin-block: 2rem; background: #ffffff; }
+      .notice p { margin-block: .5rem; }
+      .panel { min-width: 0; border: 1px solid #334155; border-radius: .75rem; background: #ffffff; padding: clamp(1rem, 4vw, 2rem); margin-top: 2rem; }
+      textarea, button { font: inherit; }
+      textarea { display: block; width: 100%; min-height: 38rem; background: #f8fafc; color: #0f172a; border: 1px solid #334155; border-radius: .375rem; padding: 1rem; resize: vertical; margin-block: .75rem 1rem; white-space: pre-wrap; }
+      .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+      button { border: 1px solid #0f172a; background: #22c55e; color: #0f172a; border-radius: .375rem; min-height: 48px; padding: .65rem 1rem; cursor: pointer; font-weight: 650; }
+      button.secondary { background: #ffffff; }
+      :is(a, button, textarea):focus-visible { outline: 3px solid #0f172a; outline-offset: 4px; }
+      .status { min-height: 1.65em; color: #334155; font-size: .9375rem; }
+      footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid #334155; font-size: .875rem; color: #334155; }
+      .skip { position: absolute; left: 1rem; top: -10rem; background: #ffffff; padding: .75rem; }
+      .skip:focus { top: 1rem; }
+      @media (max-width: 30rem) { header, main, footer { width: calc(100% - 2rem); } main { padding-block: 2rem; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="identity" href="/">Anupam Singh</a>
+      <nav aria-label="Portfolio links">
+        <a href="/#fallback-contact">Portfolio & contact</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/readiness.html">Assessment preparation</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="eyebrow">A practical reporting aid</p>
+      <h1>Write a finding a product team can act on.</h1>
+      <p class="intro">Use this structure to separate what was observed from its impact, agreed scope and a practical path to remediation. Keep entries concise, evidence-led and clear about what still needs validation.</p>
+      <div class="notice">
+        <p><strong>For authorised work only.</strong> Document a finding only from testing you were explicitly authorised to perform and that stayed within the written scope. This blank template is not an assessment, does not verify a finding and does not grant permission to test.</p>
+        <p><strong>Do not enter sensitive details here.</strong> Leave out credentials, tokens, customer or personal data, private hostnames or URLs, exploitable payloads, raw requests, and unredacted logs or screenshots. Use an agreed secure reporting channel for sensitive evidence.</p>
+      </div>
+      <section class="panel" aria-labelledby="template-heading">
+        <h2 id="template-heading">Copy and adapt the structure</h2>
+        <p>Use general labels in this draft. Keep original evidence and any details needed to reproduce an issue in the engagement’s approved secure location; refer to it by a non-sensitive record ID where appropriate.</p>
+        <label for="finding-template"><strong>Finding structure</strong></label>
+        <textarea id="finding-template" spellcheck="false" aria-describedby="privacy-note">Title:
+Reference ID (non-sensitive):
+Status: [Open / In progress / Remediation reported / Validation pending / Closed]
+Severity or priority: [Rating and method, if agreed; otherwise say “Not assigned”]
+Confidence: [Confirmed / Needs validation / Inconclusive]
+
+SUMMARY
+[One or two sentences: what was observed, under what condition, and why it matters. Do not include sensitive values or exploit details.]
+
+SCOPE AND AUTHORISATION
+Authorisation / scope reference: [Non-sensitive reference only; keep the written approval in its approved location]
+In-scope service or environment category: [General label only; no private address or URL]
+Relevant test window and exclusions: [State limits that affect this finding]
+
+EVIDENCE (MINIMISED AND REDACTED)
+Precondition or access level: [General description; no account names or credentials]
+Observed behaviour: [Concise, sanitised description of what happened]
+Expected behaviour: [What the product should do]
+Evidence reference: [ID in the approved secure location; do not paste evidence here]
+Validation notes: [What was checked and what remains uncertain]
+
+IMPACT
+Affected product workflow or data type: [General description; no customer or personal data]
+Practical consequence: [Explain the supported risk in product-team terms]
+Conditions and limits: [Access, user action, environment, or other assumptions required]
+
+REMEDIATION CONTEXT
+Suggested change or control: [Address the underlying cause; avoid prescribing beyond the evidence]
+Verification criteria: [What should be true after the change]
+Retest boundary: [Who may validate, and only under what agreed authorisation and scope]
+
+LIMITATIONS AND NEXT STEP
+Not assessed / out of scope: [Relevant coverage limits; do not imply broader testing]
+Next action and owner: [Team role or agreed contact]
+</textarea>
+        <p id="privacy-note">Your edits stay in this browser tab and this page does not send or save them. Copying transfers the text to your clipboard only when you choose Copy; clear it before sharing this screen. Use your organisation’s approved secure reporting process for actual findings.</p>
+        <div class="actions">
+          <button id="copy-template" type="button">Copy template</button>
+          <button id="clear-template" class="secondary" type="button">Restore blank structure</button>
+        </div>
+        <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+        <noscript><p>JavaScript is off. The structure above is still available to select and copy manually.</p></noscript>
+      </section>
+    </main>
+    <footer>Anupam Singh · Security finding template</footer>
+    <script>
+      const template = document.getElementById("finding-template");
+      const originalTemplate = template.value;
+      const status = document.getElementById("copy-status");
+
+      document.getElementById("copy-template").addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(template.value);
+          status.textContent = "Template copied. Review it before sharing through an approved channel.";
+        } catch {
+          template.focus();
+          template.select();
+          status.textContent = "Automatic copy is unavailable. The template is selected; copy it manually.";
+        }
+      });
+
+      document.getElementById("clear-template").addEventListener("click", () => {
+        template.value = originalTemplate;
+        status.textContent = "Your edits were cleared and the blank structure restored.";
+      });
+    </script>
+  </body>
+</html>
