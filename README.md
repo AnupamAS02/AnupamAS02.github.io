@@ -172,4 +172,40 @@ After owner publishing, confirm `/sitemap.xml`, `/robots.txt`, `/readiness.html`
 refreshing cached social previews remain up to the external platforms. No new
 hosting settings or search-service account is required.
 
+## Optional privacy-conscious analytics
+
+The homepage can measure visits to `/` and clicks on its email links in either the
+independent HTML fallback or the React portfolio. The same consent control and
+privacy-limited script serves both. It is **off unless the owner configures it**:
+with no valid endpoint, no GoatCounter request is made and the consent choice is
+not read or saved. Visitors must opt in before the analytics request; they can turn it off
+again from **Analytics: on · Change**. Their choice is stored in that browser.
+
+When enabled, the analytics payload uses the fixed `/` page name and a generic
+`contact-link` event. It does not include the email address, email draft, page title,
+referrer details, or URL query/hash. GoatCounter receives requests only after
+consent; its privacy information describes any connection data it processes. The
+hosted GoatCounter service is currently described as free for reasonable public
+usage, including personal sites. Do not activate it if its terms or pricing change
+or if the owner does not approve an external analytics provider.
+
+To activate after reviewing local privacy requirements and any required privacy
+notice:
+
+1. Create a GoatCounter hosted site and copy its endpoint in the form
+   `https://YOUR-SITE.goatcounter.com/count`.
+2. Set `VITE_GOATCOUNTER_URL` in the environment used to build the production site.
+   For a local production build, for example:
+   `VITE_GOATCOUNTER_URL=https://YOUR-SITE.goatcounter.com/count npm run build`.
+3. For the optional GitHub Actions publishing workflow, set a repository Actions
+   variable named `VITE_GOATCOUNTER_URL` and map it on the production build step:
+   `VITE_GOATCOUNTER_URL: ${{ vars.VITE_GOATCOUNTER_URL }}`.
+   Leave the variable unset to keep analytics disabled. The variable is a public
+   endpoint, not a secret; no key, backend, paid plan, or hosting change is needed.
+
+The source and built fallback share the same opt-in loader. A configured build only
+loads GoatCounter after a visitor allows analytics; a denied choice sends no
+analytics requests. The owner controls activation at build time and must rebuild and
+publish to remove the feature again.
+
 See `TESTING.md` for verification and known external-link limitations.

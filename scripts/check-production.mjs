@@ -5,12 +5,18 @@ import { resolve } from "node:path";
 const sourceHtml = readFileSync("index.html", "utf8");
 const html = readFileSync("dist/index.html", "utf8");
 assert(!html.includes("/src/"), "Pages must serve built HTML, not TSX source");
-const entries = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((match) => match[1]);
-assert(entries.length > 0, "Missing compiled application entry");
-for (const url of entries) {
+const moduleEntries = [...html.matchAll(/<script\b(?=[^>]*\btype="module")([^>]*)>/g)]
+  .map((match) => match[1].match(/\bsrc="([^"]+)"/)?.[1])
+  .filter(Boolean);
+assert(moduleEntries.length > 0, "Missing compiled application entry");
+for (const url of moduleEntries) {
   assert(/^\/assets\/[^/]+\.js$/.test(url), `Unexpected entry: ${url}`);
   assert(existsSync(resolve("dist", url.slice(1))), `Missing compiled entry: ${url}`);
 }
+assert(html.includes('<script src="/analytics-consent.js" defer></script>'), "Missing shared opt-in analytics controls");
+assert(existsSync("public/analytics-consent.js"), "Missing analytics consent script source");
+assert(existsSync("dist/analytics-consent.js"), "Missing built analytics consent script");
+assert.deepEqual(readFileSync("public/analytics-consent.js"), readFileSync("dist/analytics-consent.js"), "Fallback and built analytics controls must match");
 function checkFallback(document, label) {
   const fallback = document.match(/<div id="portfolio-fallback"[\s\S]*?(?=<div id="root")/)?.[0];
   assert(fallback, `${label}: independent core portfolio is required`);

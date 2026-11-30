@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/public/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="goatcounter-endpoint" content="%VITE_GOATCOUNTER_URL%" />
     <meta name="description" content="Explore Anupam Singh’s web application and API security focus, experience, projects, and contact details. Testing requires written authorisation and an agreed scope." />
     <link rel="canonical" href="https://anupamas02.github.io/" />
     <meta property="og:type" content="website" />
@@ -69,7 +70,19 @@
       #portfolio-fallback .scoping-action { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.25rem; border-radius: .4rem; background: #22c55e; color: #0f172a; font-weight: 700; text-decoration: none; }
       #portfolio-fallback .core-footer { border-top: 1px solid #334155; padding-block: 2rem; }
       #portfolio-fallback .core-footer > div { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .875rem; }
-      @media (max-width: 42rem) { #portfolio-fallback .core-grid { grid-template-columns: 1fr; } #portfolio-fallback .core-width { width: calc(100% - 2.5rem); } }
+      #portfolio-analytics-root { position: fixed; z-index: 60; inset: auto 1rem 1rem auto; width: min(38rem, calc(100vw - 2rem)); color: #0f172a; font: .9rem/1.55 system-ui, sans-serif; }
+      #portfolio-analytics-root:empty { display: none; }
+      #portfolio-analytics-root .portfolio-analytics { display: flex; justify-content: flex-end; }
+      #portfolio-analytics-root .portfolio-analytics__panel { width: 100%; padding: 1.25rem; border: 1px solid #334155; border-top: 4px solid #22c55e; border-radius: .75rem; background: #f8fafc; box-shadow: 0 8px 28px #0f172a66; }
+      #portfolio-analytics-root h2 { margin: 0 0 .5rem; font-size: 1.1rem; line-height: 1.3; }
+      #portfolio-analytics-root p { margin: .5rem 0; }
+      #portfolio-analytics-root a { color: #0f172a; }
+      #portfolio-analytics-root .portfolio-analytics__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+      #portfolio-analytics-root button { min-height: 44px; padding: .65rem .9rem; border: 1px solid #334155; border-radius: .4rem; background: #fff; color: #0f172a; font: inherit; font-weight: 650; cursor: pointer; }
+      #portfolio-analytics-root .portfolio-analytics__actions button:first-child { border-color: #22c55e; background: #22c55e; }
+      #portfolio-analytics-root .portfolio-analytics__settings { border-color: #334155; background: #f8fafc; box-shadow: 0 4px 16px #0f172a55; }
+      #portfolio-analytics-root button:focus-visible, #portfolio-analytics-root a:focus-visible { outline: 3px solid #22c55e; outline-offset: 3px; }
+      @media (max-width: 42rem) { #portfolio-fallback .core-grid { grid-template-columns: 1fr; } #portfolio-fallback .core-width { width: calc(100% - 2.5rem); } #portfolio-analytics-root { inset: auto .75rem .75rem; width: auto; } }
     </style>
   </head>
   <body>
@@ -168,6 +181,8 @@ Could we discuss fit, scope, and availability?</textarea>
       </footer>
     </div>
     <div id="root" hidden></div>
+    <div id="portfolio-analytics-root"></div>
+    <script src="/analytics-consent.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
