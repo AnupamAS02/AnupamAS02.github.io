@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
 import Button from "./Button";
 import CountUp from "./ui/CountUp";
 import Reveal from "./ui/Reveal";
@@ -12,22 +11,8 @@ const stats = [
 ];
 
 const Hero = () => {
-  const ref = useRef<HTMLElement>(null);
-
-  // Moves the green glow and the lit-up grid to follow the mouse.
-  const followPointer = (event: React.PointerEvent<HTMLElement>) => {
-    const el = ref.current;
-    if (!el || event.pointerType !== "mouse") return;
-    const box = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    el.style.setProperty("--my", `${event.clientY - box.top}px`);
-  };
-
   return (
-    <header ref={ref} onPointerMove={followPointer} tabIndex={-1} id="top" className="reference-hero pt-32 pb-16 sm:pt-40 sm:pb-20 text-center">
-      <div aria-hidden="true" className="hero-grid" />
-      <div aria-hidden="true" className="hero-grid hero-grid-lit" />
-      <div aria-hidden="true" className="hero-glow" />
+    <header tabIndex={-1} id="top" className="reference-hero pt-32 pb-16 sm:pt-40 sm:pb-20 text-center">
       <div className="relative flex flex-col items-center gap-7 sm:gap-8">
         <Typewriter prompt="anupam@portfolio:~" command="whoami" output="security & qa engineer · bug bounty hunter" />
         <h1 className="hero-heading">I’m Anupam Singh.<br /><span className="text-accent hero-heading-accent">Security &amp; QA Engineer.<span aria-hidden="true" className="terminal-cursor blink-cursor">_</span></span></h1>
