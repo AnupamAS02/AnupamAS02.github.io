@@ -52,7 +52,7 @@ const Experience = () => {
         <p className="text-sm sm:text-base text-primary mt-2 font-medium">
           Multiple security programs · during graduation
         </p>
-        <p className="text-sm sm:text-base font-medium">2021 - 2024</p>
+        <p className="text-sm sm:text-base font-medium">2022 - 2024</p>
         <div className="text-sm sm:text-base mt-6 flex flex-col gap-4 text-subtle leading-relaxed">
           <p>
             While studying for my B.Sc, I hunted on bug bounty
