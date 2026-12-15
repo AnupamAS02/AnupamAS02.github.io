@@ -9,8 +9,8 @@ const Projects = () => {
         from the professional role described in Experience; they are not client
         security assessments.
       </p>
-      <div className="grid md:grid-cols-2 gap-6">
-        <Card className="p-6 sm:p-8 flex flex-col items-start gap-5">
+      <div className="project-grid grid md:grid-cols-2 gap-6">
+        <Card className="lift p-6 sm:p-8 flex flex-col items-start gap-5">
           <p className="text-xs font-mono text-accent">Personal project · Web development</p>
           <h3 className="text-2xl font-bold">Cybersecurity portfolio</h3>
           <p className="text-subtle leading-relaxed">
@@ -26,7 +26,7 @@ const Projects = () => {
             Review portfolio source on GitHub
           </a>
         </Card>
-        <Card className="p-6 sm:p-8 flex flex-col items-start gap-5">
+        <Card className="lift p-6 sm:p-8 flex flex-col items-start gap-5">
           <p className="text-xs font-mono text-accent">Academic research project · Team of two</p>
           <h3 className="text-2xl font-bold">Handwritten digit recognition</h3>
           <p className="text-subtle leading-relaxed">

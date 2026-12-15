@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
   { id: "about", title: "About" },
@@ -10,6 +10,31 @@ const navLinks = [
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState("");
+
+  // Highlights the link of the section in the middle of the screen.
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    const clearAtTop = () => {
+      if (window.scrollY < 200) setActive("");
+    };
+    window.addEventListener("scroll", clearAtTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", clearAtTop);
+    };
+  }, []);
 
   return (
     <div className="fixed top-0 z-10 left-0 w-full max-h-dvh overflow-y-auto bg-background/95 border-b border-secondary backdrop-blur-md">
@@ -35,14 +60,20 @@ const Navbar = () => {
         </button>
         <div id="navigation-links" className={`${menuOpen ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-2 lg:gap-4`}>
           {navLinks.map((link) => (
-            <a key={link.id} href={`#${link.id}`} onClick={() => setMenuOpen(false)} className="font-mono text-xs py-3 hover:underline underline-offset-4">
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setMenuOpen(false)}
+              aria-current={active === link.id ? "location" : undefined}
+              className={`nav-link font-mono text-xs py-3 ${active === link.id ? "nav-link-active" : ""}`}
+            >
               {link.title}
             </a>
           ))}
           <a href="/resume.pdf" className="text-sm py-3 hover:underline underline-offset-4">
             Résumé (PDF)
           </a>
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="bg-accent text-background rounded-md px-5 py-3 font-semibold text-sm w-fit">
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="glow-button bg-accent text-background rounded-md px-5 py-3 font-semibold text-sm w-fit">
             Contact Anupam
           </a>
         </div>

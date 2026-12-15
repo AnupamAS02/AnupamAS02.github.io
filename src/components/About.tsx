@@ -91,7 +91,7 @@ const About = () => {
               {items.map((item) => (
                 <Card
                   key={item}
-                  className="px-3 py-1 cursor-default font-mono text-xs sm:text-sm text-subtle rounded-md duration-300 font-medium w-fit hover:border-primary hover:text-primary transition-colors"
+                  className="chip-glow px-3 py-1 cursor-default font-mono text-xs sm:text-sm text-subtle rounded-md duration-300 font-medium w-fit hover:border-primary hover:text-primary transition-colors"
                 >
                   {item}
                 </Card>

@@ -21,7 +21,7 @@ const Certifications = () => {
       <div className="flex flex-col gap-6">
         {certifications.map((certificate, index) => {
           return (
-            <Card key={index} className="flex flex-col px-4 sm:px-8 py-8">
+            <Card key={index} className="lift flex flex-col px-4 sm:px-8 py-8">
               <h3 className="text-lg sm:text-xl font-bold">
                 {certificate.title}
               </h3>
