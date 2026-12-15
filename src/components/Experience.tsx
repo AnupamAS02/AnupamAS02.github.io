@@ -22,32 +22,46 @@ const Experience = () => {
           Lunacal.ai
         </a>
         <p className="text-sm sm:text-base text-primary mt-2 font-medium">
-          Web App Penetration Tester
+          QA &amp; Security Engineer
         </p>
         <p className="text-sm sm:text-base font-medium">
-          December 2024 - Present{" "}
+          December 2024 - Present · 2 years
         </p>
         <div className="text-sm sm:text-base mt-6 flex flex-col gap-4 text-subtle leading-relaxed">
-          <p className="">
-            As a Web App Penetration Testing Intern at Lunacal, I was
-            responsible for identifying and reporting security vulnerabilities
-            in the company's platform. I conducted manual and automated security
-            tests.
+          <p>
+            I joined Lunacal after graduation and look after both the security
+            and the quality of the product. I test the web app and its APIs for
+            security bugs, using manual and automated methods, and report what
+            I find with clear steps to reproduce.
           </p>
-          <p className="">
-            In addition to penetration testing, I performed manual QA testing to
-            ensure new features met both security and functionality
-            requirements. This included executing test cases, validating bug
-            fixes, and documenting issues for the development team. My attention
-            to detail helped in identifying hidden edge cases and improving
-            overall product quality.
+          <p>
+            On the QA side, I test new features before they ship: I write and
+            run test cases, find edge cases, document issues for the developers,
+            and check each fix once it lands.
           </p>
-          <p className="">
-            I also collaborated closely with the development team, working in an
-            agile environment to provide remediation guidance and verify fixes.
-            This collaborative process not only ensured vulnerabilities were
-            resolved efficiently but also strengthened the security awareness of
-            the development team through knowledge sharing and best practices.
+          <p>
+            I work closely with the development team in an agile setup, giving
+            remediation guidance and verifying fixes, so security problems get
+            fixed quickly and the team learns from each one.
+          </p>
+        </div>
+      </Card>
+
+      <Card className="mt-6 px-6 py-8 sm:px-8 flex flex-col border-l-2 border-l-accent">
+        <h3 className="text-lg sm:text-xl font-bold">Bug Bounty Hunter</h3>
+        <p className="text-sm sm:text-base text-primary mt-2 font-medium">
+          Multiple security programs · during graduation
+        </p>
+        <p className="text-sm sm:text-base font-medium">2020 - 2024</p>
+        <div className="text-sm sm:text-base mt-6 flex flex-col gap-4 text-subtle leading-relaxed">
+          <p>
+            While studying for my B.Sc in Mathematics, I hunted on bug bounty
+            programs and earned around $3,000 from multiple security programs.
+          </p>
+          <p>
+            I reported 19 valid bugs: 5 XSS, 4 IDOR, 4 Information Disclosure,
+            2 Dependency Confusion, 2 Business Logic and 2 Open Redirect. I also
+            reported a bug to the State of California government (ca.gov).
           </p>
         </div>
       </Card>
