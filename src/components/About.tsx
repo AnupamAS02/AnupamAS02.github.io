@@ -39,7 +39,7 @@ const About = () => {
         <div className="flex flex-col gap-6 text-subtle flex-1 min-w-0 text-sm lg:text-base leading-relaxed">
           <p>
             I’m Anupam Singh, a security and QA engineer. I started with bug
-            bounty hunting while doing my B.Sc in Mathematics (2020–2024),
+            bounty hunting while doing my B.Sc (2021–2024),
             reporting 19 valid bugs and earning around $3,000 from security
             programs. After graduation I joined Lunacal, where I have spent 2
             years on QA and security testing of a live product.
@@ -53,8 +53,8 @@ const About = () => {
           </p>
 
           <p>
-            <span className="text-primary">Education:</span> B.Sc Mathematics,
-            Dr. Bhimrao Ambedkar University, Agra (2020–2024).
+            <span className="text-primary">Education:</span> B.Sc,
+            Dr. Bhimrao Ambedkar University, Agra (2021–2024).
           </p>
 
           <p>
