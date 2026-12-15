@@ -13,8 +13,6 @@ const skillsData = [
       "XSS",
       "IDOR",
       "Information Disclosure",
-      "Lateral Movement",
-      "Data Exfiltration Simulations",
     ],
   },
   {
