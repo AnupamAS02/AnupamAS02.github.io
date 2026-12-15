@@ -4,7 +4,6 @@ import Contact from "@components/Contact";
 import Experience from "@components/Experience";
 import Hero from "@components/Hero";
 import Navbar from "@components/Navbar";
-import Projects from "@components/Projects";
 import ScrollProgress from "@components/ui/ScrollProgress";
 import SiteGrid from "@components/ui/SiteGrid";
 
@@ -19,7 +18,6 @@ const App = () => {
         <Hero />
         <About />
         <Experience />
-        <Projects />
         <Certifications />
         <Contact />
       </main>

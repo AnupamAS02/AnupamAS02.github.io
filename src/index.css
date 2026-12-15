@@ -94,7 +94,6 @@ body { background-image: none; background-color: var(--background); }
 .hero-heading { font-family: var(--font-manrope); font-size: clamp(2.25rem, 6vw, 5.5rem); font-weight: 800; line-height: 1.12; letter-spacing: -.055em; }
 .terminal-cursor { font-family: ui-monospace, monospace; font-weight: 400; }
 .focus-card { background: linear-gradient(145deg, rgb(var(--line-rgb) / 0.2), var(--background)); border: 1px solid var(--secondary); border-radius: 12px; }
-#projects .project-grid > div { background: linear-gradient(145deg, rgb(var(--line-rgb) / 0.2), var(--background)); border-radius: 12px; }
 #contact .contact-card { background: radial-gradient(ellipse at top right, rgb(var(--accent-rgb) / 0.08), transparent 65%), var(--background); border-radius: 16px; }
 @media (min-width: 640px) { .research-badge { font-size: 11px; letter-spacing: .14em; } }
 

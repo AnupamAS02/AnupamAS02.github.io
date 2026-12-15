@@ -15,7 +15,7 @@ const Certifications = () => {
     <SectionWrapper
       id="certifications"
       className="mt-16 sm:mt-24"
-      position={4}
+      position={3}
       title="Trainings & Certificates"
     >
       <div className="flex flex-col gap-6">

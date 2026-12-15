@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 const navLinks = [
   { id: "about", title: "About" },
   { id: "experience", title: "Experience" },
-  { id: "projects", title: "Projects" },
   { id: "certifications", title: "Certifications" },
 ];
 
