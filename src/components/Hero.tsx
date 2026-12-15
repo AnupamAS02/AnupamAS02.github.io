@@ -5,7 +5,7 @@ const Hero = () => (
   <header tabIndex={-1} id="top" className="reference-hero pt-36 pb-16 sm:pt-44 sm:pb-20 text-center">
     <div className="relative flex flex-col items-center gap-7 sm:gap-8">
       <p className="research-badge"><span aria-hidden="true" />Security &amp; QA Engineer · Bug Bounty Hunter</p>
-      <h1 className="hero-heading">I’m Anupam Singh.<br /><span className="text-accent">Web &amp; API security.<span aria-hidden="true" className="terminal-cursor">_</span></span></h1>
+      <h1 className="hero-heading">I’m Anupam Singh.<br /><span className="text-accent">Security &amp; QA Engineer.<span aria-hidden="true" className="terminal-cursor">_</span></span></h1>
       <p className="text-subtle text-base sm:text-xl leading-relaxed max-w-[740px]">
         2 years of QA and security testing at Lunacal, and bug bounty hunting
         since college. I find access-control and business-logic bugs in web
