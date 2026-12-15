@@ -68,8 +68,8 @@ const About = () => {
 
           <p>
             Outside of professional engagements, I actively sharpen my skills on
-            platforms like Hack The Box and TryHackMe, focusing on red teaming,
-            exploit development, and lateral movement simulations in lab environments.
+            platforms like Hack The Box and TryHackMe, focusing on red teaming
+            and exploit development in lab environments.
           </p>
         </div>
 

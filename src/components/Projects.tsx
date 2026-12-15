@@ -46,8 +46,8 @@ const Projects = () => {
       <div className="mt-8 border-l-4 border-accent pl-5 space-y-3">
         <h3 className="text-xl font-bold">Lab practice</h3>
         <p className="text-subtle leading-relaxed max-w-[750px]">
-          I use Hack The Box and TryHackMe to practise red teaming, exploit
-          development, and lateral movement in lab environments. This is learning
+          I use Hack The Box and TryHackMe to practise red teaming and exploit
+          development in lab environments. This is learning
           work, not client work; practice stays within each lab’s permitted scope.
         </p>
         <p className="text-subtle leading-relaxed">
