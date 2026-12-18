@@ -6,6 +6,12 @@ const navLinks = [
   { id: "certifications", title: "Certifications" },
 ];
 
+const profileLinks = [
+  { title: "LinkedIn", href: "https://www.linkedin.com/in/anupamas02/" },
+  { title: "HackerOne", href: "https://hackerone.com/anupam-singh" },
+  { title: "Medium", href: "https://medium.com/@anupamas02" },
+];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -50,14 +56,14 @@ const Navbar = () => {
         <button
           ref={menuButton}
           type="button"
-          className="lg:hidden border border-secondary rounded-md px-3 min-h-11 text-sm font-semibold"
+          className="xl:hidden border border-secondary rounded-md px-3 min-h-11 text-sm font-semibold"
           aria-expanded={menuOpen}
           aria-controls="navigation-links"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? "Close menu" : "Menu"}
         </button>
-        <div id="navigation-links" className={`${menuOpen ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-2 lg:gap-4`}>
+        <div id="navigation-links" className={`${menuOpen ? "flex" : "hidden"} xl:flex w-full xl:w-auto flex-col xl:flex-row xl:items-center gap-2 xl:gap-4`}>
           {navLinks.map((link) => (
             <a
               key={link.id}
@@ -69,6 +75,19 @@ const Navbar = () => {
               {link.title}
             </a>
           ))}
+          <span aria-hidden="true" className="hidden xl:block w-px h-4 bg-secondary" />
+          {profileLinks.map((link) => (
+            <a
+              key={link.title}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link font-mono text-xs py-3"
+            >
+              {link.title}
+            </a>
+          ))}
+          <span aria-hidden="true" className="hidden xl:block w-px h-4 bg-secondary" />
           <a href="/resume.pdf" className="text-sm py-3 hover:underline underline-offset-4">
             Résumé (PDF)
           </a>
