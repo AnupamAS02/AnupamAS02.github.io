@@ -10,9 +10,11 @@ const skillsData = [
       "Proof-of-Concept & Exploit Development",
       "Black Box & Gray Box Testing",
       "Business Logic Exploitation",
+      "Mobile App Testing",
       "XSS",
-      "IDOR",
+      "Broken Access Control (IDOR)",
       "Information Disclosure",
+      "File Upload",
     ],
   },
   {
@@ -25,6 +27,10 @@ const skillsData = [
       "Bash Scripting",
       "Postman",
       "SQLMap",
+      "Nmap",
+      "MobSF",
+      "apktool",
+      "Frida",
       "API Testing",
     ],
   },
@@ -61,9 +67,10 @@ const About = () => {
             credential from EC-Council (valid through 2027) and have hands-on
             experience with tools such as
             <span className="text-primary"> Burp Suite Pro</span>, OWASP ZAP,
-            Nessus, Kali Linux, SQLMap, and Postman. My areas of focus include
-            cross-site scripting (XSS), insecure direct object references (IDOR),
-            information disclosure, and business logic flaws.
+            Nessus, Kali Linux, SQLMap, Nmap, and Postman, and I test mobile apps with
+            MobSF, apktool and Frida. My areas of focus include broken access
+            control (IDOR), information disclosure, file upload flaws, cross-site
+            scripting (XSS), and business logic flaws.
           </p>
 
           <p>

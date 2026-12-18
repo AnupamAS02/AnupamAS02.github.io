@@ -58,6 +58,14 @@ const Contact = () => {
           You can also view my{" "}
           <a href="https://www.linkedin.com/in/anupamas02/" className="underline underline-offset-4">
             LinkedIn profile
+          </a>
+          , my{" "}
+          <a href="https://hackerone.com/anupam-singh" className="underline underline-offset-4">
+            HackerOne profile
+          </a>{" "}
+          and my{" "}
+          <a href="https://medium.com/@anupamas02" className="underline underline-offset-4">
+            bug write-ups on Medium
           </a>.
         </p>
         <ScopingEmail />
