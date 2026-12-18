@@ -7,7 +7,7 @@ const skillsData = [
     items: [
       "WebApps & API Testing",
       "Vulnerability Assessment & Reporting",
-      "Proof-of-Concept & Exploit Development",
+      "Proof-of-Concept",
       "Black Box & Gray Box Testing",
       "Business Logic Exploitation",
       "Mobile App Testing",
@@ -75,8 +75,8 @@ const About = () => {
 
           <p>
             Outside of professional engagements, I actively sharpen my skills on
-            platforms like Hack The Box and TryHackMe, focusing on red teaming
-            and exploit development in lab environments.
+            platforms like Hack The Box and TryHackMe, solving hands-on
+            labs.
           </p>
         </div>
 
