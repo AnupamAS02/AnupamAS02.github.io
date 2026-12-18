@@ -1,75 +1,47 @@
-import Button from "./Button";
-import ScopingEmail from "./ScopingEmail";
-import Card from "./ui/Card";
 import SectionWrapper from "./ui/SectionWrapper";
+
+const EMAIL = "theanupamsingh01@gmail.com";
+
+const links = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/anupamas02/" },
+  { label: "HackerOne", href: "https://hackerone.com/anupam-singh" },
+  { label: "Medium", href: "https://medium.com/@anupamas02" },
+];
 
 const Contact = () => {
   return (
-    <SectionWrapper className="my-16 sm:my-24" id="contact" title="Contact" position={4}>
-      <Card className="contact-card flex flex-col items-start gap-6 py-8 sm:py-12 px-6 sm:px-10 border-accent">
-        <p className="font-mono text-xs text-accent">anupam@portfolio:~$ contact</p>
-        <h3 className="text-2xl sm:text-3xl font-bold">
-          Let’s discuss your security needs.
-        </h3>
-        <p className="text-subtle max-w-[700px] leading-relaxed">
-          Have a web application or API security question? A first conversation
-          can help clarify whether my experience is a fit. Scope and availability
-          still need to be discussed. I’m also open to cybersecurity role enquiries.
+    <SectionWrapper className="my-16 sm:my-24" id="contact" title="Get in touch" position={4}>
+      <div className="flex flex-col items-start gap-8 max-w-[700px]">
+        <p className="text-subtle leading-relaxed">
+          I’m happy to discuss security assessments or penetration testing job opportunities.
         </p>
-        <section aria-labelledby="enquiry-readiness-title" className="w-full max-w-[700px] border-l-4 border-accent pl-5">
-          <h3 id="enquiry-readiness-title" className="text-xl font-bold mb-5">Before you get in touch</h3>
-          <div className="flex flex-col gap-5 text-subtle leading-relaxed">
-            <div>
-              <h4 className="font-semibold text-foreground">Bring a general outline</h4>
-              <p>
-                Describe the product type, what you want to understand, your
-                preferred timeframe, and your connection to the system owner.
-                It’s fine if some details are still undecided.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground">Agree boundaries before testing</h4>
-              <p>
-                Any testing requires written authorisation from the system owner
-                and an agreed scope: permitted systems and environments, methods,
-                exclusions, timing, and a contact if testing needs to stop.
-                An enquiry is not permission to test.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground">Keep ordinary email non-sensitive</h4>
-              <p>
-                Don’t send passwords, API keys, customer data, private target URLs,
-                vulnerability details, or authorisation documents. First discuss
-                an appropriate secure way to share anything sensitive.
-              </p>
-            </div>
-          </div>
-        </section>
-        <p className="text-subtle max-w-[700px] leading-relaxed">
-          Email a short outline, or use the optional draft helper below to prepare
-          and review it before sending.
+
+        <a
+          href={`mailto:${EMAIL}`}
+          className="text-xl sm:text-3xl font-semibold text-foreground break-all underline decoration-secondary decoration-1 underline-offset-8 hover:decoration-accent transition-colors"
+        >
+          {EMAIL}
+        </a>
+
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm list-none p-0 m-0">
+          {links.map(({ label, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-subtle hover:text-foreground underline underline-offset-4 decoration-secondary hover:decoration-accent transition-colors"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-xs text-subtle border-t border-secondary pt-4 w-full">
+          Security testing needs prior written authorisation from the system owner and an agreed scope.
         </p>
-        <Button href="mailto:theanupamsingh01@gmail.com" className="w-fit text-base h-12 px-8 font-semibold">
-          Email Anupam
-        </Button>
-        <p className="text-sm text-subtle break-all">theanupamsingh01@gmail.com</p>
-        <p className="text-sm text-subtle">
-          You can also view my{" "}
-          <a href="https://www.linkedin.com/in/anupamas02/" className="underline underline-offset-4">
-            LinkedIn profile
-          </a>
-          , my{" "}
-          <a href="https://hackerone.com/anupam-singh" className="underline underline-offset-4">
-            HackerOne profile
-          </a>{" "}
-          and my{" "}
-          <a href="https://medium.com/@anupamas02" className="underline underline-offset-4">
-            bug write-ups on Medium
-          </a>.
-        </p>
-        <ScopingEmail />
-      </Card>
+      </div>
     </SectionWrapper>
   );
 };
