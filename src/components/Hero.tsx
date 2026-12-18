@@ -5,7 +5,7 @@ import Reveal from "./ui/Reveal";
 import Typewriter from "./ui/Typewriter";
 
 const stats = [
-  { to: 2, suffix: " years", label: "QA + Security at Lunacal" },
+  { to: 2, suffix: " years", label: "pentesting at Lunacal" },
   { to: 19, suffix: " bugs", label: "reported in bug bounty" },
   { to: 3000, prefix: "~$", label: "earned in bounties" },
 ];
@@ -14,10 +14,10 @@ const Hero = () => {
   return (
     <header tabIndex={-1} id="top" className="reference-hero pt-32 pb-16 sm:pt-40 sm:pb-20 text-center">
       <div className="relative flex flex-col items-center gap-7 sm:gap-8">
-        <Typewriter prompt="anupam@portfolio:~" command="whoami" output="security & qa engineer · bug bounty hunter" />
-        <h1 className="hero-heading">I’m Anupam Singh.<br /><span className="text-accent hero-heading-accent">Security &amp; QA Engineer.<span aria-hidden="true" className="terminal-cursor blink-cursor">_</span></span></h1>
+        <Typewriter prompt="anupam@portfolio:~" command="whoami" output="penetration tester · bug bounty hunter" />
+        <h1 className="hero-heading">I’m Anupam Singh.<br /><span className="text-accent hero-heading-accent">Penetration Tester.<span aria-hidden="true" className="terminal-cursor blink-cursor">_</span></span></h1>
         <p className="text-subtle text-base sm:text-xl leading-relaxed max-w-[740px]">
-          2 years of QA and security testing at Lunacal, and bug bounty hunting
+          2 years as a penetration tester at Lunacal, and bug bounty hunting
           since college. I find access-control and business-logic bugs in web
           apps and APIs, write clear reports, and help developers verify fixes.
         </p>

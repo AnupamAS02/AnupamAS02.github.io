@@ -36,11 +36,11 @@ const About = () => {
       <div className="grid lg:grid-cols-[1fr_260px] gap-8 lg:gap-12 items-start">
         <div className="flex flex-col gap-6 text-subtle flex-1 min-w-0 text-sm lg:text-base leading-relaxed">
           <p>
-            I’m Anupam Singh, a security and QA engineer. I started with bug
+            I’m Anupam Singh, a penetration tester. I started with bug
             bounty hunting during my B.Sc (2022–2024),
             reporting 19 valid bugs and earning around $3,000 from security
             programs. After graduation I joined Lunacal, where I have spent 2
-            years on QA and security testing of a live product.
+            years as a penetration tester on a live product.
           </p>
 
           <p>

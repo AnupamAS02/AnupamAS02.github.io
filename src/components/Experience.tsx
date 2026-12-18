@@ -13,8 +13,8 @@ const milestones = [
   { when: "2021", title: "Started B.Sc", text: "Dr. Bhimrao Ambedkar University, Agra" },
   { when: "2022", title: "Started bug bounty", text: "Hunting on public security programs" },
   { when: "2024", title: "Graduated", text: "19 valid bugs and ~$3,000 earned" },
-  { when: "Dec 2024", title: "Joined Lunacal", text: "QA & Security Engineer" },
-  { when: "Now", title: "2 years in", text: "Security and QA of a live product", live: true },
+  { when: "Dec 2024", title: "Joined Lunacal", text: "Penetration Tester" },
+  { when: "Now", title: "2 years in", text: "Pentesting a live product", live: true },
 ];
 
 const findings: [string, number][] = [
@@ -141,22 +141,22 @@ const Experience = () => {
             Lunacal.ai
           </a>
           <p className="text-sm sm:text-base text-primary mt-2 font-medium">
-            QA &amp; Security Engineer
+            Penetration Tester
           </p>
           <p className="text-sm sm:text-base font-medium">
             December 2024 - Present · 2 years
           </p>
           <div className="text-sm sm:text-base mt-6 flex flex-col gap-4 text-subtle leading-relaxed">
             <p>
-              I joined Lunacal after graduation and look after both the security
-              and the quality of the product. I test the web app and its APIs for
-              security bugs, using manual and automated methods, and report what
-              I find with clear steps to reproduce.
+              I joined Lunacal after graduation as a penetration tester. I test
+              the web app and its APIs for security bugs, using manual and
+              automated methods, and report what I find with clear steps to
+              reproduce.
             </p>
             <p>
-              On the QA side, I test new features before they ship: I write and
-              run test cases, find edge cases, document issues for the developers,
-              and check each fix once it lands.
+              I test new features before they ship, so security issues are
+              caught before release. I document each finding for the developers
+              and re-test every fix once it lands.
             </p>
             <p>
               I work closely with the development team in an agile setup, giving
