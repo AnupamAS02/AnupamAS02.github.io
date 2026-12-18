@@ -63,7 +63,7 @@ const About = () => {
 
           <p>
             I hold a{" "}
-            <span className="text-primary">Certified Ethical Hacker (CEH)</span>{" "}
+            <span className="text-primary">Certified Ethical Hacker (CEH Practical)</span>{" "}
             credential from EC-Council (valid through 2027) and have hands-on
             experience with tools such as
             <span className="text-primary"> Burp Suite Pro</span>, OWASP ZAP,

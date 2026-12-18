@@ -3,7 +3,7 @@ import SectionWrapper from "./ui/SectionWrapper";
 
 const certifications = [
   {
-    title: "Certified Ethical Hacker (CEH), EC-Council",
+    title: "Certified Ethical Hacker (CEH Practical), EC-Council",
     date: "July 2024 – July 2027",
     description:
       "Trained in ethical hacking, penetration testing, and vulnerability assessment using industry-standard tools.",
