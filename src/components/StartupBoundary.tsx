@@ -1,4 +1,4 @@
-import { Component, useEffect, type ReactNode } from "react";
+import { Component, useLayoutEffect, type ReactNode } from "react";
 
 function showFallback(visible: boolean) {
   const fallback = document.getElementById("portfolio-fallback");
@@ -6,8 +6,8 @@ function showFallback(visible: boolean) {
 }
 
 export function StartupReady({ children }: { children: ReactNode }) {
-  // Keep the independent HTML visible until React has committed successfully.
-  useEffect(() => {
+  // Remove the backup page before the first paint of the app, so the two never show together.
+  useLayoutEffect(() => {
     showFallback(false);
     return () => showFallback(true);
   }, []);
@@ -25,6 +25,7 @@ export default class StartupBoundary extends Component<
   }
 
   componentDidCatch(error: unknown) {
+    document.documentElement.classList.remove("app-loading");
     showFallback(true);
     console.error("Portfolio rendering failed; contact fallback remains available.", error);
   }
