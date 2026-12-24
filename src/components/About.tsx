@@ -57,16 +57,16 @@ const About = () => {
           </p>
 
           <p>
-            <span className="text-primary">Education:</span> B.Sc,
+            <span className="text-foreground">Education:</span> B.Sc,
             Dr. Bhimrao Ambedkar University, Agra (2021–2024).
           </p>
 
           <p>
             I hold a{" "}
-            <span className="text-primary">Certified Ethical Hacker (CEH Practical)</span>{" "}
+            <span className="text-foreground">Certified Ethical Hacker (CEH Practical)</span>{" "}
             credential from EC-Council (valid through 2027) and have hands-on
             experience with tools such as
-            <span className="text-primary"> Burp Suite Pro</span>, OWASP ZAP,
+            <span className="text-foreground"> Burp Suite Pro</span>, OWASP ZAP,
             Nessus, Kali Linux, SQLMap, Nmap, and Postman, and I test mobile apps with
             MobSF, apktool and Frida. My areas of focus include broken access
             control (IDOR), information disclosure, file upload flaws, cross-site

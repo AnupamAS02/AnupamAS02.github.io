@@ -62,7 +62,7 @@ const Timeline = () => {
                   })}
             />
             <Reveal delay={0.3 + index * 0.22} className="min-w-0">
-              <p className="font-mono text-xs tracking-wider text-accent">{when}</p>
+              <p className="font-mono text-xs tracking-wider text-subtle">{when}</p>
               <p className="font-bold mt-1">{title}</p>
               <p className="text-sm text-subtle mt-1 leading-relaxed">{text}</p>
             </Reveal>

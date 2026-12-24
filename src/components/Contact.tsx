@@ -30,7 +30,7 @@ const Contact = () => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-subtle hover:text-foreground underline underline-offset-4 decoration-secondary hover:decoration-accent transition-colors"
+                className="text-subtle hover:text-accent underline underline-offset-4 decoration-secondary hover:decoration-accent transition-colors"
               >
                 {label}
               </a>

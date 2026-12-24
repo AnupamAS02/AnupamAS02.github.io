@@ -10,7 +10,7 @@ const Card: React.FC<CardProps> = ({ children, className }) => {
   return (
     <div
       className={cn(
-        `bg-background border border-secondary rounded-md w-full`,
+        `bg-panel border border-secondary rounded-md w-full`,
         className
       )}
     >

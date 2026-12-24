@@ -49,7 +49,7 @@ const Hero = () => {
         ].map(([label, title, text], index) => (
           <Reveal key={label} delay={index * 0.1}>
             <div className="focus-card lift h-full p-6 sm:p-7">
-              <p className="font-mono text-xs tracking-wider text-accent mb-4">{label}</p>
+              <p className="font-mono text-xs tracking-wider text-subtle mb-4">{label}</p>
               <h2 className="font-bold text-lg mb-3">{title}</h2>
               <p className="text-sm text-subtle leading-relaxed">{text}</p>
             </div>
