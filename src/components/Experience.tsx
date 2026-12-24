@@ -1,5 +1,6 @@
 import { Landmark } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import BountyPayouts from "./BountyPayouts";
 import CountUp from "./ui/CountUp";
 import Reveal from "./ui/Reveal";
 import SectionWrapper from "./ui/SectionWrapper";
@@ -190,6 +191,10 @@ const Experience = () => {
           <FindingsDashboard />
         </div>
       </Reveal>
+
+      <hr className="border-t border-secondary my-10" />
+
+      <BountyPayouts />
 
       <hr className="border-t border-secondary my-10" />
 
